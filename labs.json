@@ -1,0 +1,257 @@
+{
+  "count": 36,
+  "labs": [
+    {
+      "id": "chemistry__acetone",
+      "subject": "chemistry",
+      "slug": "acetone",
+      "title": "Experiment 12: Characteristic Tests of Acetone",
+      "path": "chemistry/acetone.html"
+    },
+    {
+      "id": "chemistry__aniline",
+      "subject": "chemistry",
+      "slug": "aniline",
+      "title": "Experiment 14: Characteristic Tests of Aniline",
+      "path": "chemistry/aniline.html"
+    },
+    {
+      "id": "chemistry__benzoic-acid",
+      "subject": "chemistry",
+      "slug": "benzoic-acid",
+      "title": "Experiment 13: Characteristic Tests of Benzoic Acid",
+      "path": "chemistry/benzoic-acid.html"
+    },
+    {
+      "id": "chemistry__exam-identify-unknown",
+      "subject": "chemistry",
+      "slug": "exam-identify-unknown",
+      "title": "ISC Class XII Chemistry \u00b7 Virtual Exam: Identify the Unknown",
+      "path": "chemistry/exam-identify-unknown.html"
+    },
+    {
+      "id": "chemistry__formaldehyde",
+      "subject": "chemistry",
+      "slug": "formaldehyde",
+      "title": "Experiment 11: Characteristic Tests of Formaldehyde",
+      "path": "chemistry/formaldehyde.html"
+    },
+    {
+      "id": "chemistry__glucose-tests",
+      "subject": "chemistry",
+      "slug": "glucose-tests",
+      "title": "Experiment 8: Characteristic Tests of Glucose",
+      "path": "chemistry/glucose-tests.html"
+    },
+    {
+      "id": "chemistry__glycerol",
+      "subject": "chemistry",
+      "slug": "glycerol",
+      "title": "Experiment 10: Characteristic Tests of Glycerol",
+      "path": "chemistry/glycerol.html"
+    },
+    {
+      "id": "chemistry__impure-fas",
+      "subject": "chemistry",
+      "slug": "impure-fas",
+      "title": "Experiment 3: Purity of Impure Ferrous Ammonium Sulphate (Titration)",
+      "path": "chemistry/impure-fas.html"
+    },
+    {
+      "id": "chemistry__impure-kmno4",
+      "subject": "chemistry",
+      "slug": "impure-kmno4",
+      "title": "Experiment 2: Purity of Impure KMnO\u2084 (Titration)",
+      "path": "chemistry/impure-kmno4.html"
+    },
+    {
+      "id": "chemistry__kinetics-thiosulphate",
+      "subject": "chemistry",
+      "slug": "kinetics-thiosulphate",
+      "title": "Experiment 7: Chemical Kinetics (Sodium Thiosulphate)",
+      "path": "chemistry/kinetics-thiosulphate.html"
+    },
+    {
+      "id": "chemistry__kmno4-vs-fas",
+      "subject": "chemistry",
+      "slug": "kmno4-vs-fas",
+      "title": "Experiment 1: KMnO\u2084 against Ferrous Ammonium Sulphate (Titration)",
+      "path": "chemistry/kmno4-vs-fas.html"
+    },
+    {
+      "id": "chemistry__oxalic-acid-x",
+      "subject": "chemistry",
+      "slug": "oxalic-acid-x",
+      "title": "Experiment 4: Value of x in Oxalic Acid (Hot Titration)",
+      "path": "chemistry/oxalic-acid-x.html"
+    },
+    {
+      "id": "chemistry__proteins",
+      "subject": "chemistry",
+      "slug": "proteins",
+      "title": "Experiment 9: Characteristic Tests of Proteins",
+      "path": "chemistry/proteins.html"
+    },
+    {
+      "id": "chemistry__purity-kmno4",
+      "subject": "chemistry",
+      "slug": "purity-kmno4",
+      "title": "Experiment 5: Purity of KMnO\u2084 (Hot Titration)",
+      "path": "chemistry/purity-kmno4.html"
+    },
+    {
+      "id": "chemistry__purity-oxalic-acid",
+      "subject": "chemistry",
+      "slug": "purity-oxalic-acid",
+      "title": "Experiment 6: Purity of Oxalic Acid (Hot Titration)",
+      "path": "chemistry/purity-oxalic-acid.html"
+    },
+    {
+      "id": "chemistry__salt-analysis-al2so43",
+      "subject": "chemistry",
+      "slug": "salt-analysis-al2so43",
+      "title": "Experiment 21: Salt Analysis VII (Al\u2082(SO\u2084)\u2083)",
+      "path": "chemistry/salt-analysis-al2so43.html"
+    },
+    {
+      "id": "chemistry__salt-analysis-bacl2",
+      "subject": "chemistry",
+      "slug": "salt-analysis-bacl2",
+      "title": "Experiment 16: Salt Analysis II (BaCl\u2082)",
+      "path": "chemistry/salt-analysis-bacl2.html"
+    },
+    {
+      "id": "chemistry__salt-analysis-caco3",
+      "subject": "chemistry",
+      "slug": "salt-analysis-caco3",
+      "title": "Experiment 19: Salt Analysis V (CaCO\u2083)",
+      "path": "chemistry/salt-analysis-caco3.html"
+    },
+    {
+      "id": "chemistry__salt-analysis-exam",
+      "subject": "chemistry",
+      "slug": "salt-analysis-exam",
+      "title": "Salt Analysis Exam",
+      "path": "chemistry/salt-analysis-exam.html"
+    },
+    {
+      "id": "chemistry__salt-analysis-mgso4",
+      "subject": "chemistry",
+      "slug": "salt-analysis-mgso4",
+      "title": "Experiment 15: Salt Analysis I (MgSO\u2084)",
+      "path": "chemistry/salt-analysis-mgso4.html"
+    },
+    {
+      "id": "chemistry__salt-analysis-nh4-2c2o4",
+      "subject": "chemistry",
+      "slug": "salt-analysis-nh4-2c2o4",
+      "title": "Experiment 22: Salt Analysis VIII ((NH\u2084)\u2082C\u2082O\u2084)",
+      "path": "chemistry/salt-analysis-nh4-2c2o4.html"
+    },
+    {
+      "id": "chemistry__salt-analysis-pb-no3-2",
+      "subject": "chemistry",
+      "slug": "salt-analysis-pb-no3-2",
+      "title": "Experiment 18: Salt Analysis IV (Pb(NO\u2083)\u2082)",
+      "path": "chemistry/salt-analysis-pb-no3-2.html"
+    },
+    {
+      "id": "chemistry__salt-analysis-srco3",
+      "subject": "chemistry",
+      "slug": "salt-analysis-srco3",
+      "title": "Experiment 17: Salt Analysis III (SrCO\u2083)",
+      "path": "chemistry/salt-analysis-srco3.html"
+    },
+    {
+      "id": "chemistry__salt-analysis-zn-acetate",
+      "subject": "chemistry",
+      "slug": "salt-analysis-zn-acetate",
+      "title": "Experiment 20: Salt Analysis VI (Zn(CH\u2083COO)\u2082)",
+      "path": "chemistry/salt-analysis-zn-acetate.html"
+    },
+    {
+      "id": "physics__combination-of-resistances",
+      "subject": "physics",
+      "slug": "combination-of-resistances",
+      "title": "Experiment 3: Laws of Combination of Resistances",
+      "path": "physics/combination-of-resistances.html"
+    },
+    {
+      "id": "physics__concave-lens",
+      "subject": "physics",
+      "slug": "concave-lens",
+      "title": "Experiment 9: Focal Length of a Concave Lens Combined with a Convex Lens",
+      "path": "physics/concave-lens.html"
+    },
+    {
+      "id": "physics__concave-mirror",
+      "subject": "physics",
+      "slug": "concave-mirror",
+      "title": "Experiment 11: Focal Length of a Concave Mirror (u-v Method)",
+      "path": "physics/concave-mirror.html"
+    },
+    {
+      "id": "physics__convex-lens-displacement",
+      "subject": "physics",
+      "slug": "convex-lens-displacement",
+      "title": "Experiment 7: Focal Length of a Convex Lens (Displacement Method)",
+      "path": "physics/convex-lens-displacement.html"
+    },
+    {
+      "id": "physics__convex-lens-uv",
+      "subject": "physics",
+      "slug": "convex-lens-uv",
+      "title": "Experiment 6: Focal Length of a Convex Lens (u-v Method)",
+      "path": "physics/convex-lens-uv.html"
+    },
+    {
+      "id": "physics__convex-mirror",
+      "subject": "physics",
+      "slug": "convex-mirror",
+      "title": "Experiment 12: Focal Length of a Convex Mirror using a Convex Lens",
+      "path": "physics/convex-mirror.html"
+    },
+    {
+      "id": "physics__internal-resistance",
+      "subject": "physics",
+      "slug": "internal-resistance",
+      "title": "Experiment 4: Internal Resistance of a Cell",
+      "path": "physics/internal-resistance.html"
+    },
+    {
+      "id": "physics__ohms-law",
+      "subject": "physics",
+      "slug": "ohms-law",
+      "title": "Experiment 1: Resistance of a Wire & Ohm's Law",
+      "path": "physics/ohms-law.html"
+    },
+    {
+      "id": "physics__potential-fall-potentiometer",
+      "subject": "physics",
+      "slug": "potential-fall-potentiometer",
+      "title": "Experiment 5: Potential Fall along a Potentiometer Wire",
+      "path": "physics/potential-fall-potentiometer.html"
+    },
+    {
+      "id": "physics__refractive-index-water",
+      "subject": "physics",
+      "slug": "refractive-index-water",
+      "title": "Experiment 10: Refractive Index of Water (Convex Lens and Plane Mirror)",
+      "path": "physics/refractive-index-water.html"
+    },
+    {
+      "id": "physics__resistivity-wheatstone-bridge",
+      "subject": "physics",
+      "slug": "resistivity-wheatstone-bridge",
+      "title": "Experiment 2: Resistivity of a Wire by Wheatstone Bridge",
+      "path": "physics/resistivity-wheatstone-bridge.html"
+    },
+    {
+      "id": "physics__two-convex-lenses",
+      "subject": "physics",
+      "slug": "two-convex-lenses",
+      "title": "Experiment 8: Focal Length of a Convex Lens Combined with Another Convex Lens",
+      "path": "physics/two-convex-lenses.html"
+    }
+  ]
+}
