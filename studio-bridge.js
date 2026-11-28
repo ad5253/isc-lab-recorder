@@ -57,6 +57,35 @@
   if (document.body) applyNoUiClass();
   else document.addEventListener('DOMContentLoaded', applyNoUiClass);
 
+  // Neutralize UI-inset camera shifts (when UI is hidden, getBoundingClientRect() returns 0,
+  // which otherwise tricks screenInsets/updateViewOffset into shifting the camera downward by H/2).
+  function patchCameraFraming() {
+    if (typeof THREE !== 'undefined' && THREE.PerspectiveCamera && THREE.PerspectiveCamera.prototype) {
+      THREE.PerspectiveCamera.prototype.setViewOffset = function () {
+        this.view = null;
+        this.updateProjectionMatrix();
+      };
+    }
+    if (typeof window.screenInsets === 'function') {
+      window.screenInsets = function () {
+        return { W: window.innerWidth, Hh: window.innerHeight, top: 0, bottom: 0, left: 0 };
+      };
+    }
+    if (typeof window.updateViewOffset === 'function') {
+      window.updateViewOffset = function () {
+        if (typeof camera !== 'undefined' && camera && camera.clearViewOffset) {
+          camera.clearViewOffset();
+          camera.updateProjectionMatrix();
+        }
+      };
+    }
+    if (typeof camera !== 'undefined' && camera && camera.clearViewOffset) {
+      camera.clearViewOffset();
+      camera.updateProjectionMatrix();
+    }
+  }
+  patchCameraFraming();
+
   // Studio Recorder State
   let recorder = null;
   let chunks = [];
@@ -276,12 +305,17 @@
 
   window.addEventListener('load', () => {
     applyNoUiClass();
+    patchCameraFraming();
     try {
       if (typeof window.setAutoSpeed === 'function') window.setAutoSpeed(clampedSpeed);
     } catch (e) {}
-    // Ensure Three.js resizes to exact iframe viewport
+    // Ensure Three.js resizes to exact iframe viewport & re-centers camera
     setTimeout(() => {
+      patchCameraFraming();
       window.dispatchEvent(new Event('resize'));
+      try {
+        if (typeof window.actionCam === 'function') window.actionCam('bench');
+      } catch (e) {}
       post({ type: 'ready' });
     }, 600);
   });
