@@ -351,14 +351,32 @@
     try {
       if (typeof window.setAutoSpeed === 'function') window.setAutoSpeed(clampedSpeed);
     } catch (e) {}
+
+    // ── FIX 4: Force low tier for Chemistry to disable post-processing ──────
+    // Chemistry's multi-pass pipeline (SSAO + bloom + DOF = 12+ GPU passes/frame)
+    // overwhelms the GPU when combined with captureStream(). setTier('low') switches
+    // to a single renderer.render() call, identical to how Physics labs work.
+    if (IS_CHEMISTRY) {
+      try {
+        if (typeof setTier === 'function') setTier('low');
+        // Also clamp renderer size to prevent VRAM exhaustion
+        if (typeof renderer !== 'undefined' && renderer) {
+          renderer.setPixelRatio(1.0);
+          renderer.setSize(Math.min(window.innerWidth, 1280), Math.min(window.innerHeight, 720));
+        }
+      } catch (e) {}
+    }
+
     // Ensure Three.js resizes to exact iframe viewport & re-centers camera
+    const readyDelay = IS_CHEMISTRY ? 1200 : 600;
     setTimeout(() => {
       patchCameraFraming();
-      window.dispatchEvent(new Event('resize'));
+      // Don't dispatch resize for chemistry (it re-allocates render targets)
+      if (!IS_CHEMISTRY) window.dispatchEvent(new Event('resize'));
       try {
         if (typeof window.actionCam === 'function') window.actionCam('bench');
       } catch (e) {}
       post({ type: 'ready' });
-    }, 600);
+    }, readyDelay);
   });
 })();
