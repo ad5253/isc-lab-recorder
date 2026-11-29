@@ -345,21 +345,33 @@
     if (d.cmd === 'stop') stopRecording('manual');
   });
 
-  window.addEventListener('load', () => {
+  // ── FIX 5: DO NOT use window.addEventListener('load') ──────────────────
+  // studio-bridge.js is always the LAST <script> in the HTML file (line ~10052
+  // in chemistry, ~8236 in physics). By the time this IIFE runs:
+  //   • Three.js is loaded, renderer exists, canvas is rendering
+  //   • The lab's init() and animate() have already been called
+  //   • The DOM is fully parsed (we're at the end of <body>)
+  //
+  // The window 'load' event waits for ALL sub-resources (Google Fonts, images)
+  // to finish. Google Fonts loads 3 families × 5 weights = 15+ font files from
+  // fonts.gstatic.com.  On a slow or flaky connection this blocks for 5-10 MINUTES,
+  // keeping the recorder stuck on "Loading lab…".  We don't need any of those
+  // resources — just the WebGL canvas — so we proceed immediately.
+
+  function studioInit() {
     applyNoUiClass();
     patchCameraFraming();
     try {
       if (typeof window.setAutoSpeed === 'function') window.setAutoSpeed(clampedSpeed);
     } catch (e) {}
 
-    // ── FIX 4: Force low tier for Chemistry to disable post-processing ──────
+    // ── Force low tier for Chemistry to disable post-processing ──────────
     // Chemistry's multi-pass pipeline (SSAO + bloom + DOF = 12+ GPU passes/frame)
     // overwhelms the GPU when combined with captureStream(). setTier('low') switches
     // to a single renderer.render() call, identical to how Physics labs work.
     if (IS_CHEMISTRY) {
       try {
         if (typeof setTier === 'function') setTier('low');
-        // Also clamp renderer size to prevent VRAM exhaustion
         if (typeof renderer !== 'undefined' && renderer) {
           renderer.setPixelRatio(1.0);
           renderer.setSize(Math.min(window.innerWidth, 1280), Math.min(window.innerHeight, 720));
@@ -367,16 +379,25 @@
       } catch (e) {}
     }
 
-    // Ensure Three.js resizes to exact iframe viewport & re-centers camera
-    const readyDelay = IS_CHEMISTRY ? 1200 : 600;
+    // Short stabilisation delay, then signal "ready" to the recorder
+    const readyDelay = IS_CHEMISTRY ? 1500 : 500;
     setTimeout(() => {
       patchCameraFraming();
-      // Don't dispatch resize for chemistry (it re-allocates render targets)
       if (!IS_CHEMISTRY) window.dispatchEvent(new Event('resize'));
       try {
         if (typeof window.actionCam === 'function') window.actionCam('bench');
       } catch (e) {}
       post({ type: 'ready' });
     }, readyDelay);
-  });
+  }
+
+  // Run immediately: the lab is already initialised (animate() was called earlier
+  // in this same HTML file, thousands of lines above this <script>).
+  // If by some chance the DOM body isn't there yet, fall back to DOMContentLoaded
+  // (but NEVER window.load — that blocks on fonts).
+  if (document.body) {
+    studioInit();
+  } else {
+    document.addEventListener('DOMContentLoaded', studioInit);
+  }
 })();
