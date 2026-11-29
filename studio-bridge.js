@@ -5,6 +5,23 @@
   const speedParam = parseFloat(params.get('speed') || '0.5');
   const clampedSpeed = Math.min(1, Math.max(0.3, isNaN(speedParam) ? 0.5 : speedParam));
 
+  // ── FIX 1: preserveDrawingBuffer shim ───────────────────────────────────────
+  // Chemistry labs use multi-pass WebGL (SSAO, bloom, DOF) which loses the
+  // last-rendered frame without this flag, giving captureStream() blank frames
+  // and causing GPU context loss. Must patch BEFORE THREE.WebGLRenderer init.
+  (function patchPreserveDrawingBuffer() {
+    const origGetContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, attrs) {
+      if (type === 'webgl' || type === 'webgl2') {
+        attrs = Object.assign({}, attrs || {}, { preserveDrawingBuffer: true });
+      }
+      return origGetContext.call(this, type, attrs);
+    };
+  })();
+
+  // ── Detect subject from URL ─────────────────────────────────────────────────
+  const IS_CHEMISTRY = window.location.pathname.includes('/chemistry/');
+
   // Set speed in localStorage before lab scripts initialize
   try {
     localStorage.setItem('labAutoSpeed', String(clampedSpeed));
@@ -210,6 +227,29 @@
     }
 
     hookLabEvents();
+
+    // ── FIX 2: Lower pixel-ratio for Chemistry to prevent GPU OOM ────────────
+    // Chemistry has SSAO + bloom + DOF — full DPR recording exhausts VRAM fast
+    if (IS_CHEMISTRY) {
+      try {
+        // Try global `renderer` first, then THREE.WebGLRenderer instances
+        if (typeof renderer !== 'undefined' && renderer && renderer.setPixelRatio) {
+          renderer.setPixelRatio(1.0);
+          if (typeof window.resizeTargets === 'function') window.resizeTargets();
+        }
+      } catch (e) {}
+      // Also noop resize dispatch that chemistry labs fire on load
+      try {
+        if (typeof renderer !== 'undefined' && renderer && typeof renderer.setSize === 'function') {
+          const origSetSize = renderer.setSize.bind(renderer);
+          renderer.setSize = function (w, h, updateStyle) {
+            // Cap at 1280×720 during recording to avoid VRAM OOM
+            origSetSize(Math.min(w, 1280), Math.min(h, 720), updateStyle);
+          };
+        }
+      } catch (e) {}
+    }
+
     chunks = [];
     events = [];
     lastCapKey = '';
@@ -251,7 +291,9 @@
     logEvent('start', 'Recording started', `speed=${speed}, fps=${fps}`);
     post({ type: 'started', mimeType: recorder.mimeType || mimeType, speed: speed, fps: fps });
 
-    // Trigger Auto mode
+    // ── FIX 3: Delay startAuto() — Chemistry needs longer init time ──────────
+    // Physics: 400ms is fine.  Chemistry: SSAO/bloom/DOF need ~1800ms to settle.
+    const autoDelay = IS_CHEMISTRY ? 1800 : 400;
     setTimeout(() => {
       try {
         if (typeof window.startAuto === 'function') {
@@ -266,7 +308,7 @@
       } catch (e) {
         post({ type: 'error', message: 'Failed to trigger Auto mode: ' + e.message });
       }
-    }, 350);
+    }, autoDelay);
 
     // Poll physics completion (#kb-auto goes from "Stop" back to "Auto")
     pollTimer = setInterval(() => {

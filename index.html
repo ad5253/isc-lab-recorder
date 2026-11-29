@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>ISC 3D Lab Studio Recorder</title>
+<!-- JSZip: bundle MP4 + JSON into a single .zip download -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
   :root {
     --bg: #0b0f19;
@@ -509,9 +511,23 @@
       `;
       downloadsEl.prepend(item);
 
-      // Auto-trigger video download (desktop downloads immediately; iOS prompts once)
-      triggerDownload(vidUrl, vidName);
-      setTimeout(() => triggerDownload(jsonUrl, jsonName), 600);
+      // ── ZIP DOWNLOAD: Bundle MP4 + JSON in one file ─────────────────────────
+      // Previously: two separate triggerDownload() calls that raced each other.
+      // Chrome often blocked the second programmatic download.
+      // Now: JSZip bundles both into <labId>__clip.zip — one click, one file.
+      if (typeof JSZip !== 'undefined') {
+        const zip = new JSZip();
+        zip.file(vidName, d.blob);
+        zip.file(jsonName, JSON.stringify(jsonPayload, null, 2));
+        zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 1 } })
+          .then(zipBlob => {
+            triggerDownload(URL.createObjectURL(zipBlob), `${lab.id}__clip.zip`);
+          });
+      } else {
+        // Fallback: sequential downloads (JSZip CDN failed to load)
+        triggerDownload(vidUrl, vidName);
+        setTimeout(() => triggerDownload(jsonUrl, jsonName), 800);
+      }
     }
   });
 
